@@ -25,15 +25,48 @@
   );
   for (const ficha of document.querySelectorAll('.ficha')) visor.observe(ficha);
 
-  const boton = document.getElementById('copiar');
+  // Redactor de mensajes: solo rellena un enlace mailto.
+  const redactor = document.getElementById('redactor');
+  const texto = document.getElementById('mensaje');
+  const enviar = document.getElementById('enviar');
+  const { correo } = redactor.dataset;
+  const motivo = () => redactor.querySelector('input:checked');
+  const actualizar = () => {
+    const { value, dataset } = motivo();
+    const cuerpo = texto.value.trim().replace(/\n/g, '\r\n');
+    texto.placeholder = dataset.guia;
+    enviar.href = `mailto:${correo}?subject=${encodeURIComponent(value)}${cuerpo && `&body=${encodeURIComponent(cuerpo)}`}`;
+  };
+  redactor.addEventListener('input', actualizar);
+  actualizar();
+  redactor.hidden = false;
+
+  for (const enlace of document.querySelectorAll('[data-motivo]')) {
+    enlace.addEventListener('click', (evento) => {
+      evento.preventDefault();
+      redactor.querySelector(`input[value="${enlace.dataset.motivo}"]`).checked = true;
+      actualizar();
+      redactor.scrollIntoView({ block: 'center' });
+      texto.focus({ preventScroll: true });
+    });
+  }
+
   if (!navigator.clipboard) return;
-  boton.hidden = false;
-  boton.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(boton.dataset.correo);
-      boton.textContent = 'Dirección copiada';
-    } catch {
-      boton.textContent = 'No se pudo copiar';
-    }
-  });
+  const copias = {
+    correo: () => correo,
+    mensaje: () => `Para: ${correo}\nAsunto: ${motivo().value}\n\n${texto.value.trim()}`,
+  };
+  for (const boton of document.querySelectorAll('[data-copiar]')) {
+    const rotulo = boton.textContent;
+    boton.hidden = false;
+    boton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(copias[boton.dataset.copiar]());
+        boton.textContent = 'Copiado';
+      } catch {
+        boton.textContent = 'No se pudo copiar';
+      }
+      setTimeout(() => (boton.textContent = rotulo), 2500);
+    });
+  }
 })();

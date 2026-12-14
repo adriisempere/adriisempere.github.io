@@ -84,7 +84,7 @@ export function dibujarTerreno() {
     niveles += `<path d="${d}" stroke-opacity="${i % 4 === 3 ? 0.13 : 0.06}"/>`;
   }
   const lago = [1, 0.78, 0.56]
-    .map((e, i) => `<path d="${orilla(190, 830, 250 * e, 170 * e)}" fill="#4d8dbd" fill-opacity="${i ? 0.03 : 0.09}" stroke="#4d8dbd" stroke-opacity="${0.4 - i * 0.12}"/>`)
+    .map((e, i) => `<path d="${orilla(190, 830, 250 * e, 170 * e)}" fill="#4d8dbd" fill-opacity="${i ? 0.015 : 0.04}" stroke="#4d8dbd" stroke-opacity="${0.24 - i * 0.07}"/>`)
     .join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ANCHO} ${ALTO}" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#c9d8ee">${niveles}${lago}</svg>`;
 }

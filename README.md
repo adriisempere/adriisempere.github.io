@@ -20,7 +20,9 @@ repositorio volviera a ser privado, el flujo solo comprobaría que la web se con
 ## Contenido
 
 - `contenido/sitio.mjs`: presentación, trayectoria, prácticas y servicios.
-- `contenido/proyectos/`: un archivo por proyecto. Parte de `_plantilla.md`.
+- `contenido/proyectos/`: un archivo por proyecto. Parte de `_plantilla.md`; `orden` decide su posición y su letra
+  en el plano.
+- `estatico/capturas/`: capturas de los proyectos (las de Cuaderno usan datos de ejemplo).
 - `estatico/cv.pdf`: si existe, aparece el botón para descargarlo.
 
 ## Seguridad

@@ -8,6 +8,7 @@ export default {
   enlaces: {
     GitHub: 'https://github.com/adriisempere',
   },
+  repositorio: 'https://github.com/adriisempere/adriisempere.github.io',
 
   titular: 'Desarrollo aplicaciones web y me especializo en protegerlas.',
   entradilla:
@@ -21,16 +22,18 @@ export default {
   ],
 
   competencias: {
-    'Desarrollo web': 'TypeScript, Angular, Ionic, HTML, CSS, Git',
-    'Ciberseguridad': 'Nmap, Wazuh, Volatility 2 y 3, pfSense',
-    'Sistemas y redes': 'Linux (Arch y Debian), Windows, Docker, Podman, QEMU/KVM, VirtualBox',
-    'Aprendiendo': 'Rust, agentes de IA y modelos locales',
-    'Idiomas': 'Español nativo, inglés B2',
+    'Desarrollo web': ['TypeScript', 'JavaScript', 'Angular', 'Ionic', 'Node.js', 'PHP', 'HTML', 'CSS'],
+    'Datos y herramientas': ['MySQL', 'PostgreSQL', 'Git', 'Docker'],
+    'Ciberseguridad': ['Nmap', 'Wazuh', 'Volatility 2 y 3', 'pfSense'],
+    'Sistemas y redes': ['Arch Linux', 'Debian', 'Windows', 'QEMU/KVM', 'VirtualBox', 'Podman'],
+    'Aprendiendo': ['Rust', 'Agentes de IA', 'Modelos locales'],
+    'Idiomas': ['Español nativo', 'Inglés B2'],
   },
 
   practicas: [
     {
       titulo: 'Simple CTF',
+      etiquetas: ['Inyección SQL', 'Hydra', 'sudo'],
       origen: 'TryHackMe, nivel inicial',
       resumen: 'De una inyección SQL en un gestor de contenidos hasta root.',
       pasos: {
@@ -42,6 +45,7 @@ export default {
     },
     {
       titulo: 'Ignite',
+      etiquetas: ['Ejecución remota', 'Contraseñas reutilizadas'],
       origen: 'TryHackMe, nivel inicial',
       resumen: 'Ejecución remota sin iniciar sesión y una contraseña reutilizada.',
       pasos: {
@@ -53,6 +57,7 @@ export default {
     },
     {
       titulo: 'RootMe',
+      etiquetas: ['Subida de ficheros', 'SUID'],
       origen: 'TryHackMe, nivel inicial',
       resumen: 'Subida de ficheros sin control y un intérprete con SUID.',
       pasos: {
@@ -64,6 +69,7 @@ export default {
     },
     {
       titulo: 'Red segmentada con pfSense',
+      etiquetas: ['Cortafuegos', 'DMZ', 'VirtualBox'],
       origen: 'Práctica de clase',
       resumen: 'LAN y DMZ separadas por un cortafuegos, con dos máquinas Debian en VirtualBox.',
     },
@@ -73,6 +79,7 @@ export default {
   servicios: [
     {
       id: 'web',
+      motivo: 'Proyecto web',
       rotulo: 'Web',
       nombre: 'Desarrollo web',
       texto: 'Webs y aplicaciones a medida que cargan rápido y funcionan bien en el móvil.',
@@ -80,6 +87,7 @@ export default {
     },
     {
       id: 'redes',
+      motivo: 'Redes o seguridad',
       rotulo: 'Redes',
       nombre: 'Infraestructura de redes',
       texto: 'Redes separadas por zonas, para que un fallo en una no arrastre a las demás.',
@@ -87,7 +95,8 @@ export default {
     },
     {
       id: 'hacking',
-      rotulo: 'Hacking',
+      motivo: 'Redes o seguridad',
+      rotulo: 'Auditoría',
       nombre: 'Hacking ético',
       texto: 'Revisión de tu web o tu red en busca de fallos, con un informe para corregirlos.',
       incluye: ['Servicios expuestos a internet', 'Pruebas sobre aplicaciones web', 'Hallazgos ordenados por gravedad'],
@@ -95,13 +104,25 @@ export default {
     },
     {
       id: 'forense',
+      motivo: 'Redes o seguridad',
       rotulo: 'Forense',
       nombre: 'Análisis forense',
       texto: 'Estudio de un equipo o de una copia de su memoria para saber qué ha pasado.',
       incluye: ['Recogida ordenada de evidencias', 'Análisis de memoria con Volatility', 'Informe cronológico en lenguaje claro'],
-      condicion: 'Si el caso va a juicio puede hacer falta un perito titulado.',
+      condicion: 'Si el caso va a juicio, el informe debería firmarlo un perito titulado.',
     },
   ],
+
+  contacto: {
+    entrada: '¿Buscas a alguien para tu equipo o tienes un proyecto en mente? Cuéntamelo.',
+    // «guia» es el texto de ayuda del mensaje. Cada servicio apunta a uno con su campo «motivo».
+    motivos: [
+      { nombre: 'Oferta de empleo', guia: 'Puesto, tecnologías, modalidad y ubicación.' },
+      { nombre: 'Proyecto web', guia: 'Qué necesitas, para cuándo y con qué presupuesto aproximado.' },
+      { nombre: 'Redes o seguridad', guia: 'Qué quieres revisar y si tienes autorización sobre ello.' },
+      { nombre: 'Otra consulta', guia: 'Escribe aquí tu mensaje.' },
+    ],
+  },
 
   // Obligatorio (LSSI, art. 10) en cuanto la web sirva para cobrar. Se muestra al rellenar los tres.
   avisoLegal: { titular: '', nif: '', direccion: '' },

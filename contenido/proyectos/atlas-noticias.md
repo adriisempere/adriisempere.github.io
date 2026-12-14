@@ -3,6 +3,7 @@ titulo: Atlas, web de noticias
 resumen: Las noticias de cada país, con las distintas versiones de cada conflicto para compararlas.
 estado: obras
 fecha: 2026-12-02
+orden: 3
 tecnologias: Python, JavaScript, GitHub Actions, PWA
 # Al publicarla: estado: funciona, y quitar la almohadilla.
 # enlace: https://adriisempere.github.io/atlas-noticias/

@@ -103,23 +103,26 @@ function plaza(proyectos) {
 }
 
 const rayado = (id, clase) =>
-  `<pattern id="${id}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="fondo-obra" width="9" height="9"/><rect class="${clase}" width="3.5" height="9"/></pattern>`;
+  `<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="fondo-obra" width="8" height="8"/><rect class="${clase}" width="2.5" height="8"/></pattern>`;
 
 const foso = (ancho, revellin) =>
   `<path d="${TRAZA}" stroke-width="${ancho}"/>` + REVELLINES.map((d) => `<path d="${d}" stroke-width="${revellin}"/>`).join('');
 
 export function dibujarPlano(proyectos, servicios) {
   return (
-    `<svg class="fortaleza" viewBox="60 60 880 935" role="group" aria-label="Plano de una fortaleza: los baluartes llevan a los servicios y los edificios a los proyectos">` +
+    `<svg class="fortaleza" viewBox="60 60 880 938" role="group" aria-label="Plano de una fortaleza: los baluartes llevan a los servicios y los edificios a los proyectos">` +
     `<defs>${rayado('rayas-obra', 'raya-obra')}</defs>` +
     `<path class="glacis-borde" d="${TRAZA}"/><path class="glacis" d="${TRAZA}"/>` +
     `<g class="foso-borde">${foso(76, 48)}</g><g class="foso">${foso(72, 44)}</g>` +
-    `<a class="puerta" href="#contacto" aria-label="Contacto"><path class="camino" d="M${C} ${C + S}V928"/><text x="${C}" y="966">Contacto</text></a>` +
     REVELLINES.map((d) => `<path class="revellin" d="${d}"/>`).join('') +
+    // Puente de la puerta al revellín y camino de salida hasta el rótulo.
+    `<a class="puerta" href="#contacto" aria-label="Contacto"><path class="camino" d="M${C} ${C + S}V${C + S + 62}M${C} ${C + S + 116}V934"/>` +
+    `<rect x="${C - 105}" y="934" width="210" height="56" rx="3"/><text x="${C}" y="963">Contacto</text></a>` +
     `<path class="suelo" d="${TRAZA}"/>` +
     baluartes(servicios) +
     `<path class="muralla" d="${TRAZA}"/><path class="cordon" d="${TRAZA}" pathLength="1"/>` +
-    `<rect class="puente" x="${C - 13}" y="${C + S - 12}" width="26" height="24"/>` +
+    // Dos torreones flanquean la puerta.
+    [-21, 9].map((x) => `<rect class="puente" x="${C + x}" y="${C + S - 13}" width="12" height="26"/>`).join('') +
     plaza(proyectos) +
     `</svg>`
   );

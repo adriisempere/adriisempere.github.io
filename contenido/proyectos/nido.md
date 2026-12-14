@@ -1,8 +1,9 @@
 ---
 titulo: Nido
-resumen: Control de gastos e ingresos. La API ya está escrita; faltan la web y la app de iOS.
+resumen: Control de gastos e ingresos. La API ya está escrita; falta la interfaz.
 estado: obras
 fecha: 2026-05-24
+orden: 6
 tecnologias: TypeScript, Node.js, Express, PostgreSQL
 codigo: https://github.com/adriisempere/nido
 ---

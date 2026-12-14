@@ -73,6 +73,12 @@ async function construir() {
   if (sitio.servicios.length !== 4) throw new Error('contenido/sitio.mjs: deben ser 4 servicios, uno por baluarte');
 
   const proyectos = await leerProyectos(en('contenido', 'proyectos'));
+  for (const p of proyectos) {
+    if (p.imagen && !existsSync(en('estatico', p.imagen))) throw new Error(`contenido/proyectos/${p.slug}.md: no existe estatico/${p.imagen}`);
+  }
+  const motivos = sitio.contacto.motivos.map((m) => m.nombre);
+  const suelto = sitio.servicios.find((s) => !motivos.includes(s.motivo));
+  if (suelto) throw new Error(`contenido/sitio.mjs: el servicio "${suelto.id}" tiene un motivo que no está en contacto.motivos`);
   const css = minimizarCss(await readFile(en('src', 'estilos.css'), 'utf8'));
   const js = minimizarJs(await readFile(en('src', 'app.js'), 'utf8'));
   const archivos = {

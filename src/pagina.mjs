@@ -5,8 +5,11 @@ import { clave, dibujarPlano, iconoBaluarte, MARCA } from './plano.mjs';
 const mes = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 // La rejilla se lee por filas y los baluartes van en el sentido del reloj.
 const POR_FILAS = [0, 1, 3, 2];
+const SECCIONES = [['proyectos', 'Proyectos'], ['trayectoria', 'Trayectoria'], ['laboratorio', 'Laboratorio'], ['servicios', 'Servicios'], ['contacto', 'Contacto']];
 
 export const marca = crudo(`<svg class="marca" viewBox="140 140 720 720" aria-hidden="true"><path d="${MARCA}"/></svg>`);
+
+const etiquetas = (lista) => html`<ul class="etiquetas">${lista.map((e) => html`<li>${e}</li>`)}</ul>`;
 
 function detalle(lineas) {
   const puntos = lineas.filter((l) => l.startsWith('- '));
@@ -21,8 +24,10 @@ const ficha = (p) => html`
 ${crudo(clave(p))}
 <div>
 <h3>${p.titulo}</h3>
+<p class="datos"><span class="estado ${p.estado}">${ESTADOS[p.estado]}</span><time datetime="${p.fecha}">${mes.format(new Date(`${p.fecha}T12:00:00Z`))}</time></p>
 <p>${p.resumen}</p>
-<p class="datos"><span class="estado ${p.estado}">${ESTADOS[p.estado]}</span><time datetime="${p.fecha}">${mes.format(new Date(`${p.fecha}T12:00:00Z`))}</time><span>${p.tecnologias.join(', ')}</span></p>
+${p.imagen && html`<a class="captura" href="${p.imagen}"><img src="${p.imagen}" alt="${p.pie}" width="1200" height="800" loading="lazy" decoding="async"></a>`}
+${etiquetas(p.tecnologias)}
 ${(p.enlace || p.codigo) &&
   html`<p class="enlaces">${p.enlace && html`<a href="${p.enlace}">Visitar ${p.titulo}</a>`}${p.codigo && html`<a href="${p.codigo}">Ver el código</a>`}</p>`}
 ${p.detalle.length > 0 && detalle(p.detalle)}
@@ -30,9 +35,9 @@ ${p.detalle.length > 0 && detalle(p.detalle)}
 </article>`;
 
 const hito = (h) => html`
-<li>
+<li${h.enCurso && crudo(' class="en-curso"')}>
 <h3>${h.que}</h3>
-<p>${h.donde}${h.enCurso && html` <span class="estado">En curso</span>`}</p>
+<p>${h.donde}${h.enCurso && ', en curso'}</p>
 ${h.detalle && html`<p>${h.detalle}</p>`}
 </li>`;
 
@@ -41,6 +46,7 @@ const practica = (p) => html`
 <h3>${p.titulo}</h3>
 <p class="origen">${p.origen}</p>
 <p>${p.resumen}</p>
+${etiquetas(p.etiquetas)}
 ${p.pasos &&
   html`<details><summary>Ver los pasos</summary><dl>${Object.entries(p.pasos).map(([paso, texto]) => html`<dt>${paso}</dt><dd>${texto}</dd>`)}</dl></details>`}
 </article>`;
@@ -51,17 +57,40 @@ const servicio = (s, i, email) => html`
 <p>${s.texto}</p>
 <ul class="puntos">${s.incluye.map((x) => html`<li>${x}</li>`)}</ul>
 ${s.condicion && html`<p class="condicion">${s.condicion}</p>`}
-<a href="mailto:${email}?subject=${encodeURIComponent(`Consulta: ${s.nombre}`)}">Consultar sobre ${s.nombre.toLowerCase()}</a>
+<a class="consultar" data-motivo="${s.motivo}" href="mailto:${email}?subject=${encodeURIComponent(`Consulta: ${s.nombre}`)}">Consultar sobre ${s.nombre.toLowerCase()}</a>
 </article>`;
 
-// `proyectos` llega del más antiguo al más nuevo: así cada edificio conserva su solar.
+function contacto(sitio) {
+  const { email, enlaces } = sitio;
+  return html`<section class="ancho contacto" id="contacto" aria-labelledby="t-contacto">
+<div>
+<h2 id="t-contacto">Contacto</h2>
+<p class="intro">${sitio.contacto.entrada}</p>
+<dl class="vias">
+<dt>Correo</dt>
+<dd><a class="correo" href="mailto:${email}">${email}</a><button class="boton menor" type="button" data-copiar="correo" hidden>Copiar dirección</button></dd>
+${Object.entries(enlaces).map(([nombre, url]) => html`<dt>${nombre}</dt><dd><a href="${url}" rel="me">${url.replace(/^https:\/\/(www\.)?/, '')}</a></dd>`)}
+</dl>
+</div>
+<div class="redactor" id="redactor" data-correo="${email}" hidden>
+<fieldset>
+<legend>¿Sobre qué quieres hablar?</legend>
+${sitio.contacto.motivos.map((m, i) => html`<label><input type="radio" name="motivo" value="${m.nombre}" data-guia="${m.guia}"${i === 0 && crudo(' checked')}><span>${m.nombre}</span></label>`)}
+</fieldset>
+<label class="campo" for="mensaje">Tu mensaje</label>
+<textarea id="mensaje" rows="6"></textarea>
+<p class="acciones"><a class="boton lleno" id="enviar" href="mailto:${email}">Abrir en tu correo</a><button class="boton" type="button" data-copiar="mensaje" hidden>Copiar mensaje</button></p>
+<p class="nota">Esta web no envía ni guarda nada: el mensaje sale desde tu correo.</p>
+</div>
+</section>`;
+}
+
 export function pagina(sitio, proyectos, { hayCv }) {
   const legal = sitio.avisoLegal;
-  const lista = [...proyectos].reverse().sort((a, b) => b.destacado - a.destacado);
 
   return html`<header class="cabecera">
 <a class="firma" href="#inicio">${marca}<span>${sitio.nombre}</span></a>
-<nav aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#trayectoria">Trayectoria</a><a href="#practicas">Prácticas</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav>
+<nav aria-label="Secciones">${SECCIONES.map(([id, nombre]) => html`<a href="#${id}">${nombre}</a>`)}</nav>
 </header>
 <main>
 <div class="territorio" id="inicio">
@@ -69,7 +98,7 @@ export function pagina(sitio, proyectos, { hayCv }) {
 <h1>${sitio.nombre.split(' ').map((parte) => html`<span>${parte}</span> `)}</h1>
 <p class="titular">${sitio.titular}</p>
 <p>${sitio.entradilla}</p>
-<p class="acciones"><a class="boton lleno" href="#contacto">Escríbeme</a>${hayCv && html`<a class="boton" href="cv.pdf" download>Descargar CV</a>`}<a class="boton" href="#proyectos">Ver proyectos</a></p>
+<p class="acciones"><a class="boton lleno" href="#contacto">Escríbeme</a>${hayCv && html`<a class="boton" href="cv.pdf" download>Descargar CV</a>`}<a class="boton" href="#proyectos">Ver proyectos</a>${Object.entries(sitio.enlaces).map(([nombre, url]) => html`<a class="suelto" href="${url}" rel="me">${nombre}</a>`)}</p>
 </div>
 <figure class="mapa">
 ${crudo(dibujarPlano(proyectos, sitio.servicios))}
@@ -80,7 +109,7 @@ ${crudo(dibujarPlano(proyectos, sitio.servicios))}
 </figure>
 <section class="proyectos" id="proyectos" aria-labelledby="t-proyectos">
 <h2 id="t-proyectos">Proyectos</h2>
-${lista.map(ficha)}
+${proyectos.map(ficha)}
 </section>
 </div>
 
@@ -91,30 +120,27 @@ ${lista.map(ficha)}
 </div>
 <div>
 <h2>Competencias</h2>
-<dl>${Object.entries(sitio.competencias).map(([area, lista]) => html`<dt>${area}</dt><dd>${lista}</dd>`)}</dl>
+<dl class="competencias">${Object.entries(sitio.competencias).map(([area, lista]) => html`<dt>${area}</dt><dd>${etiquetas(lista)}</dd>`)}</dl>
 </div>
 </section>
 
-<section class="ancho" id="practicas" aria-labelledby="t-practicas">
-<h2 id="t-practicas">Prácticas</h2>
-<p class="intro">Retos resueltos, con el fallo y su corrección, y una práctica de redes.</p>
+<section class="ancho" id="laboratorio" aria-labelledby="t-laboratorio">
+<h2 id="t-laboratorio">Laboratorio</h2>
+<p class="intro">Retos de intrusión resueltos, con el fallo y cómo corregirlo, y prácticas de redes.</p>
 <div class="practicas">${sitio.practicas.map(practica)}</div>
 </section>
 
 <section class="ancho" id="servicios" aria-labelledby="t-servicios">
 <h2 id="t-servicios">Servicios</h2>
-<p class="intro">Encargos pequeños de web, redes y seguridad.</p>
+<p class="intro">Proyectos como freelance, con el alcance acordado desde el principio.</p>
 <div class="cuartelado">${POR_FILAS.map((i) => servicio(sitio.servicios[i], i, sitio.email))}</div>
 </section>
 
-<section class="ancho" id="contacto" aria-labelledby="t-contacto">
-<h2 id="t-contacto">Contacto</h2>
-<p class="intro">¿Buscas a alguien para tu equipo o tienes un encargo? Escríbeme.</p>
-<p class="linea-correo"><a class="correo" href="mailto:${sitio.email}">${sitio.email}</a></p>
-<p class="acciones"><button class="boton" type="button" id="copiar" data-correo="${sitio.email}" hidden>Copiar dirección</button>${Object.entries(sitio.enlaces).map(([nombre, url]) => html`<a class="boton" href="${url}" rel="me">${nombre}</a>`)}</p>
-</section>
+${contacto(sitio)}
 </main>
 <footer>
+<p><strong>${sitio.nombre}</strong><br>Desarrollo web y ciberseguridad</p>
+<p>${Object.entries(sitio.enlaces).map(([nombre, url]) => html`<a href="${url}" rel="me">${nombre}</a>`)}<a href="mailto:${sitio.email}">Correo</a><a href="${sitio.repositorio}">Código de esta web</a></p>
 <p>Sin cookies ni rastreadores.</p>
 ${legal.titular && legal.nif && legal.direccion &&
   html`<details><summary>Aviso legal</summary><p>Titular: ${legal.titular}. NIF: ${legal.nif}. Dirección: ${legal.direccion}. Correo: ${sitio.email}.</p></details>`}

@@ -2,12 +2,12 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 export const ESTADOS = {
-  funciona: 'En pie',
-  obras: 'En obras',
-  plano: 'En plano',
+  funciona: 'Funcionando',
+  obras: 'En construcción',
+  plano: 'En diseño',
 };
 
-const CLAVES = ['titulo', 'resumen', 'estado', 'fecha', 'tecnologias', 'enlace', 'codigo', 'destacado', 'borrador'];
+const CLAVES = ['titulo', 'resumen', 'estado', 'fecha', 'tecnologias', 'enlace', 'codigo', 'orden', 'imagen', 'pie', 'borrador'];
 const OBLIGATORIAS = ['titulo', 'resumen', 'estado', 'fecha'];
 
 const esSi = (v = '') => /^(si|sí|true)$/i.test(v);
@@ -46,18 +46,22 @@ export function leerFicha(texto, archivo) {
     if (datos[clave] && !/^https:\/\/[^\s"'<>]+$/.test(datos[clave])) fallo(`"${clave}" debe empezar por https://`);
   }
 
+  if (datos.orden && !/^\d+$/.test(datos.orden)) fallo(`orden "${datos.orden}" debe ser un número`);
+  if (datos.imagen && !/^capturas\/[a-z0-9-]+\.(webp|png|jpg)$/.test(datos.imagen)) fallo('"imagen" debe ser capturas/nombre.webp, .png o .jpg');
+  if (datos.imagen && !datos.pie) fallo('con "imagen" hace falta "pie", que describe la captura');
+
   return {
     ...datos,
+    orden: Number(datos.orden ?? Infinity),
     tecnologias: (datos.tecnologias ?? '').split(',').map((t) => t.trim()).filter(Boolean),
     detalle: lineas.slice(fin + 1).map((l) => l.trim()).filter(Boolean),
-    destacado: esSi(datos.destacado),
     borrador: esSi(datos.borrador),
   };
 }
 
 const letra = (i) => (i < 26 ? '' : letra(Math.floor(i / 26) - 1)) + String.fromCharCode(65 + (i % 26));
 
-// Del más antiguo al más nuevo, que es el orden de las letras del plano.
+// El orden de la lista es el de las letras del plano.
 export async function leerProyectos(carpeta) {
   const archivos = (await readdir(carpeta)).filter((a) => a.endsWith('.md') && !a.startsWith('_'));
   const fichas = [];
@@ -70,6 +74,6 @@ export async function leerProyectos(carpeta) {
   }
   return fichas
     .filter((f) => !f.borrador)
-    .sort((a, b) => a.fecha.localeCompare(b.fecha) || a.slug.localeCompare(b.slug))
+    .sort((a, b) => (a.orden === b.orden ? 0 : a.orden < b.orden ? -1 : 1) || b.fecha.localeCompare(a.fecha) || a.slug.localeCompare(b.slug))
     .map((f, i) => ({ ...f, letra: letra(i) }));
 }
