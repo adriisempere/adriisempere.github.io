@@ -1,0 +1,179 @@
+@font-face { font-family: Grenze; font-weight: 600; font-display: swap; src: url(fuentes/titulos.woff2) format('woff2'); }
+@font-face { font-family: Grenze; font-weight: 500; font-style: italic; font-display: swap; src: url(fuentes/rotulos.woff2) format('woff2'); }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 400; font-display: swap; src: url(fuentes/texto.woff2) format('woff2'); }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 700; font-display: swap; src: url(fuentes/texto-negrita.woff2) format('woff2'); }
+
+/* Colores de los planos militares del XVIII, sobre azul de noche. */
+:root {
+  --noche: #14233b;
+  --honda: #0f1b2f;
+  --nieve: #e9eef5;
+  --niebla: #a9bad2;
+  --linea: rgb(233 238 245 / 0.16);
+  --carmin: #e56a80;
+  --gualda: #ecc15c;
+  --agua: #4d8dbd;
+  --glasis: #1e3a47;
+  --titulos: Grenze, 'Iowan Old Style', Georgia, serif;
+  --texto: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--noche); color: var(--nieve); font: 400 1.125rem/1.55 var(--texto); }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url(terreno.svg) center / cover; }
+::selection { background: var(--gualda); color: var(--honda); }
+
+h1, h2, h3 { font-family: var(--titulos); font-weight: 600; line-height: 1.05; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(3.6rem, 8.5vw, 6.4rem); line-height: 0.92; }
+h1 span { display: block; }
+h2 { font-size: clamp(2.3rem, 4.5vw, 3.2rem); margin-bottom: 0.6rem; }
+h3 { font-size: 1.6rem; }
+p { margin: 0 0 1rem; max-width: 62ch; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: var(--nieve); text-underline-offset: 0.22em; text-decoration-color: var(--carmin); text-decoration-thickness: 1.5px; }
+a:hover { color: var(--gualda); }
+:focus-visible { outline: 2px solid var(--gualda); outline-offset: 3px; }
+[id] { scroll-margin-top: 1.5rem; }
+
+.cabecera, main, footer { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+.cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.1rem; }
+.firma { display: flex; align-items: center; gap: 0.6rem; font: 600 1.3rem var(--titulos); text-decoration: none; }
+.marca { width: 1.9rem; height: 1.9rem; fill: var(--carmin); }
+nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; }
+nav a { text-decoration: none; padding-block: 0.3rem; }
+nav a:hover { text-decoration: underline; }
+summary { width: fit-content; cursor: pointer; text-decoration: underline; text-decoration-color: var(--carmin); text-underline-offset: 0.22em; }
+summary:hover { color: var(--gualda); }
+details > :not(summary) { margin-top: 0.8rem; }
+.puntos { margin-bottom: 1.1rem; }
+.puntos li { position: relative; padding-left: 1.2rem; margin-bottom: 0.25rem; }
+.puntos li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 0.45rem; height: 0.45rem; background: var(--gualda); rotate: 45deg; }
+
+/* Portada */
+.territorio { display: grid; gap: 2rem; }
+.presentacion { padding-top: 1.5rem; }
+.titular { font: italic 500 clamp(1.5rem, 2.6vw, 2rem)/1.2 var(--titulos); margin-block: 1.3rem 1rem; max-width: 22ch; }
+.presentacion > p:not(.titular) { color: var(--niebla); max-width: 46ch; }
+.acciones { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; }
+.boton { display: inline-block; padding: 0.65rem 1.2rem; border: 1.5px solid var(--nieve); border-radius: 2px; background: none; color: var(--nieve); font: 700 1rem var(--texto); text-decoration: none; cursor: pointer; }
+.boton:hover { border-color: var(--gualda); }
+.boton.lleno { background: var(--carmin); border-color: var(--carmin); color: var(--honda); }
+.boton.lleno:hover { background: var(--gualda); border-color: var(--gualda); }
+
+/* Plano */
+.mapa { margin: 0; }
+.fortaleza { display: block; width: 100%; height: auto; max-width: 44rem; margin-inline: auto; }
+.glacis-borde, .glacis, .foso-borde path, .foso path { fill: none; stroke-linejoin: round; }
+.glacis-borde { stroke: rgb(233 238 245 / 0.22); stroke-width: 154; }
+.glacis { stroke: var(--glasis); stroke-width: 150; }
+.foso-borde path { stroke: #8fc2e6; }
+.foso path { stroke: #265277; }
+.revellin { fill: #2a2b47; stroke: var(--carmin); stroke-width: 5; }
+.suelo { fill: var(--honda); }
+.muralla { fill: none; stroke: rgb(229 106 128 / 0.55); stroke-width: 17; pointer-events: none; }
+.cordon { fill: none; stroke: var(--nieve); stroke-width: 2.5; pointer-events: none; }
+.puente { fill: var(--niebla); }
+.camino { fill: none; stroke: var(--niebla); stroke-width: 9; stroke-dasharray: 16 9; }
+.fortaleza text { fill: var(--nieve); text-anchor: middle; dominant-baseline: central; font-family: var(--titulos); }
+.puerta text, .baluarte text { font-style: italic; font-weight: 500; font-size: 34px; }
+.baluarte path { fill: rgb(229 106 128 / 0.2); transition: fill 0.2s; }
+.baluarte:hover path, .baluarte:focus-visible path { fill: rgb(229 106 128 / 0.55); }
+.puerta:hover text { fill: var(--gualda); }
+.solar { fill: none; stroke: var(--linea); stroke-width: 1.5; stroke-dasharray: 5 6; }
+.rosa circle { fill: none; stroke: var(--linea); stroke-width: 2; }
+.rosa path { fill: var(--niebla); }
+.raya-obra { fill: var(--carmin); }
+.fondo-obra { fill: var(--gualda); }
+
+/* Estados */
+.forma { stroke-width: 2.5px; transition: stroke-width 0.15s; }
+.funciona .forma { fill: var(--carmin); stroke: var(--nieve); }
+.obras .forma { fill: url(#rayas-obra) var(--gualda); stroke: var(--nieve); }
+.plano .forma { fill: rgb(236 193 92 / 0.14); stroke: var(--gualda); stroke-dasharray: 5 4; }
+.edificio circle, .clave circle { fill: var(--honda); stroke: var(--nieve); stroke-width: 2; }
+.obras circle { stroke: var(--carmin); stroke-dasharray: 4 3; }
+.edificio text { font-weight: 600; }
+.edificio.activa .forma, .edificio:hover .forma, .edificio:focus-visible .forma { stroke: var(--nieve); stroke-width: 6px; stroke-dasharray: none; }
+.edificio.activa circle { fill: var(--nieve); stroke: var(--nieve); }
+.edificio.activa text { fill: var(--honda); }
+
+.mapa figcaption { text-align: center; padding-top: 0.4rem; }
+figcaption p { margin: 0 auto; }
+#pie-plano { font: italic 500 1.25rem var(--titulos); min-height: 1.6em; }
+.leyenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1.6rem; margin: 0.6rem 0; }
+.leyenda li { display: flex; align-items: center; gap: 0.5rem; }
+.leyenda li::before { content: ''; width: 0.95rem; height: 0.95rem; border: 1.5px solid var(--nieve); }
+.leyenda .funciona::before { background: var(--carmin); }
+.leyenda .obras::before { background: repeating-linear-gradient(45deg, var(--gualda) 0 3px, var(--carmin) 3px 5px); }
+.leyenda li.plano::before { border: 1.5px dashed var(--gualda); }
+
+/* Proyectos */
+.ficha { display: grid; grid-template-columns: 2.75rem 1fr; gap: 1.1rem; padding: 1.5rem 0.75rem; margin-inline: -0.75rem; border-top: 1px solid var(--linea); transition: background 0.2s; }
+.ficha.activa, .ficha:target { background: rgb(233 238 245 / 0.06); }
+.ficha p { margin-bottom: 0.45rem; }
+.clave { width: 2.75rem; height: 2.75rem; overflow: visible; }
+.clave text { fill: var(--nieve); font: 600 14px var(--titulos); text-anchor: middle; dominant-baseline: central; }
+.datos { display: flex; flex-wrap: wrap; gap: 0.15rem 1.1rem; color: var(--niebla); font-size: 0.98rem; }
+.estado { font-weight: 700; color: var(--gualda); }
+.estado.funciona { color: var(--carmin); }
+.enlaces { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+
+.ancho { padding-top: clamp(4rem, 9vw, 7rem); }
+.intro { color: var(--niebla); font-size: 1.25rem; }
+dl { margin: 0; }
+dt { font-weight: 700; }
+dd { margin: 0 0 0.9rem; color: var(--niebla); max-width: 62ch; }
+
+/* Trayectoria */
+.columnas { display: grid; gap: 3rem; }
+.hitos li { padding: 1.2rem 0; border-top: 1px solid var(--linea); }
+.hitos h3 { font-size: 1.4rem; margin-bottom: 0.3rem; }
+.hitos p { margin: 0; color: var(--niebla); }
+.hitos .estado { margin-left: 0.8rem; }
+
+/* Prácticas */
+.practicas { display: grid; margin-top: 1.5rem; }
+.practica { padding: 1.5rem 0; border-top: 1px solid var(--linea); }
+.practica p { margin-bottom: 0.45rem; }
+.origen { color: var(--niebla); font-size: 0.98rem; }
+
+/* Servicios, como un escudo cuartelado */
+.cuartelado { display: grid; margin-top: 2rem; border-top: 1px solid var(--linea); }
+.servicio { padding: 2rem 0; border-bottom: 1px solid var(--linea); }
+.servicio h3 { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.8rem; }
+.icono { width: 2.6rem; height: 2.6rem; flex: none; fill: rgb(229 106 128 / 0.45); stroke: var(--nieve); stroke-width: 7; }
+.condicion { border-left: 3px solid var(--gualda); padding-left: 0.8rem; color: var(--niebla); }
+
+.linea-correo { max-width: none; }
+.correo { font: 600 clamp(1.6rem, 6.2vw, 4.2rem)/1.1 var(--titulos); overflow-wrap: anywhere; }
+footer { margin-top: clamp(4rem, 9vw, 7rem); padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--linea); color: var(--niebla); font-size: 0.98rem; }
+
+@media (min-width: 62rem) {
+  .territorio { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3.5rem; row-gap: 3rem; align-items: start; }
+  .presentacion { grid-column: 1; grid-row: 1; min-height: min(38rem, calc(100vh - 6rem)); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0; }
+  .mapa { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 0.5rem; }
+  .fortaleza { max-width: min(100%, calc((100vh - 13rem) * 0.94)); }
+  .proyectos { grid-column: 1; grid-row: 2; }
+  .cuartelado { grid-template-columns: 1fr 1fr; }
+  .servicio:nth-child(odd) { padding-right: 3rem; border-right: 1px solid var(--linea); }
+  .servicio:nth-child(even) { padding-left: 3rem; }
+  .columnas { grid-template-columns: 7fr 5fr; column-gap: 5rem; }
+  .practicas { grid-template-columns: 1fr 1fr; column-gap: 5rem; align-items: start; }
+}
+
+@media (max-width: 40rem) {
+  nav { gap: 0.3rem 0.9rem; font-size: 1rem; }
+  .puerta text, .baluarte text { font-size: 44px; }
+}
+
+/* La muralla se dibuja al cargar */
+@media (prefers-reduced-motion: no-preference) {
+  .cordon { stroke-dasharray: 1; animation: entintar 1.8s cubic-bezier(0.6, 0, 0.3, 1) both; }
+  .muralla, .edificio, .baluarte text { animation: aguada 0.9s 1.2s both; }
+}
+@keyframes entintar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes aguada { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

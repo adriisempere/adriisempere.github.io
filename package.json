@@ -1,0 +1,10 @@
+{
+  "name": "web-adrian",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "construir": "node construir.mjs",
+    "ver": "node construir.mjs --ver"
+  },
+  "engines": { "node": ">=20" }
+}
