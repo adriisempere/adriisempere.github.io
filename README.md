@@ -14,11 +14,8 @@ npm run ver    # http://localhost:4321 (Node 20 o superior, sin instalar paquete
 
 ## Publicar
 
-Con el repositorio privado, GitHub solo comprueba que la web se construye. Para publicarla:
-
-1. Hazlo público.
-2. En Settings → Pages, elige «GitHub Actions» como origen.
-3. En Actions, ejecuta «Publicar web».
+Cada cambio en `main` se publica solo en <https://adriisempere.github.io> con el flujo «Publicar web». Si el
+repositorio volviera a ser privado, el flujo solo comprobaría que la web se construye.
 
 ## Contenido
 
