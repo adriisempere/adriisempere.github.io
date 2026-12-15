@@ -18,7 +18,7 @@ export default {
   trayectoria: [
     { que: 'Curso de especialización en Ciberseguridad', donde: 'CIFP Nº1, Cuenca', enCurso: true },
     { que: 'Prácticas de desarrollo', donde: 'Serbatic', detalle: 'Aplicaciones con Ionic.' },
-    { que: 'Grado superior en Desarrollo de Aplicaciones Web', donde: 'CIFP Nº1, Cuenca' },
+    { que: 'Grado superior en Desarrollo de Aplicaciones Web', donde: 'IES La Hontanilla, Tarancón (Cuenca)' },
   ],
 
   competencias: {

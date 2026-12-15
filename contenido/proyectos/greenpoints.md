@@ -5,7 +5,7 @@ estado: funciona
 fecha: 2026-05-19
 orden: 5
 tecnologias: PHP, MySQL, Bootstrap, JavaScript
-# Quitar la almohadilla cuando la contraseña antigua esté cambiada y fuera del historial.
+# Enlace al código pendiente de decidir.
 # codigo: https://github.com/adriisempere/Proyecto-2-DAW
 ---
 - Registro e inicio de sesión, con contraseñas cifradas con bcrypt y protección CSRF.

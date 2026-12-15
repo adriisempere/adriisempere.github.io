@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CV de Adrián Sempere Serrano</title>
+<style>
+@font-face { font-family: Grenze; src: url(../estatico/fuentes/titulos.woff2); font-weight: 600 }
+@font-face { font-family: Alegreya; src: url(../estatico/fuentes/texto.woff2) }
+@font-face { font-family: Alegreya; src: url(../estatico/fuentes/texto-negrita.woff2); font-weight: 700 }
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { width: 210mm; height: 296.8mm; overflow: hidden }
+body { font: 10.4pt/1.4 Alegreya, sans-serif; color: #1b2438;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact }
+h1, h2 { font-family: Grenze, serif; font-weight: 600; line-height: 1.1 }
+a { color: inherit; text-decoration: none }
+ul { list-style: none }
+
+header { position: relative; overflow: hidden; height: 55mm; display: flex; justify-content: space-between;
+  align-items: center; padding: 0 14mm; background: #14233b; color: #e9eef5 }
+header svg { position: absolute; right: 50mm; top: 6mm; width: 43mm; height: 43mm; fill: none; stroke: #a9bad2; opacity: .35; overflow: visible }
+h1 { font-size: 31pt }
+.oficio { margin: 1.5mm 0 5mm; font-size: 13pt; color: #ecc15c }
+.contacto { display: grid; grid-template-columns: auto auto; column-gap: 9mm; row-gap: .8mm; justify-content: start }
+header img { position: relative; width: 33mm; height: 41.25mm; border-radius: 2mm }
+
+.cuerpo { display: grid; grid-template-columns: 1fr 52mm; column-gap: 9mm; padding: 8mm 14mm 0 }
+h2 { font-size: 15.5pt; color: #9c2a45; border-bottom: .35mm solid #d5dce8; padding-bottom: 1mm; margin-bottom: 3mm }
+section { margin-bottom: 5.5mm }
+.cosa { margin-bottom: 3mm }
+.cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm }
+h3 { font-size: 11pt; line-height: 1.3 }
+.cuando { flex: none; font-size: 9.6pt; color: #5a6680 }
+.donde { color: #5a6680 }
+main li { position: relative; padding-left: 3.6mm }
+main li::before { content: ""; position: absolute; left: .4mm; top: .6em; width: 1.3mm; height: 1.3mm; background: #9c2a45; transform: rotate(45deg) }
+.tec { font-size: 9.6pt; color: #5a6680 }
+
+aside h3 { font-size: 10.4pt; margin-top: 3mm }
+aside h3:first-of-type { margin-top: 0 }
+</style>
+</head>
+<body>
+
+<header>
+  <svg viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M75 50H125V35L185 15L165 75H150V125H165L185 185L125 165V150H75V165L15 185L35 125H50V75H35L15 15L75 35Z" stroke-width="1.2"/>
+    <path transform="translate(-14 -14) scale(1.14)" d="M75 50H125V35L185 15L165 75H150V125H165L185 185L125 165V150H75V165L15 185L35 125H50V75H35L15 15L75 35Z" stroke-width=".6"/>
+    <path d="M80 80H120V120H80Z" stroke-width=".8"/>
+  </svg>
+  <div>
+    <h1>Adrián Sempere Serrano</h1>
+    <p class="oficio">Desarrollador web, especializándome en ciberseguridad</p>
+    <ul class="contacto">
+      <li><a href="mailto:adriisempere@proton.me">adriisempere@proton.me</a></li>
+      <li><a href="https://adriisempere.github.io">adriisempere.github.io</a></li>
+      <li>Cuenca, España</li>
+      <li><a href="https://github.com/adriisempere">github.com/adriisempere</a></li>
+    </ul>
+  </div>
+  <img src="foto.jpg" alt="Foto de Adrián Sempere">
+</header>
+
+<div class="cuerpo">
+<main>
+  <section>
+    <h2>Perfil</h2>
+    <p>Titulado en Desarrollo de Aplicaciones Web, con prácticas haciendo aplicaciones con Ionic. Ahora curso la especialización en Ciberseguridad: quiero construir aplicaciones y saber protegerlas, vigilarlas y analizarlas cuando algo falla. Busco incorporarme a un equipo de desarrollo o de seguridad, y acepto proyectos como freelance.</p>
+  </section>
+
+  <section>
+    <h2>Experiencia</h2>
+    <div class="cosa">
+      <div class="cabecera"><h3>Prácticas de desarrollo web</h3><span class="cuando">Marzo a mayo de 2026</span></div>
+      <p class="donde">Serbatic Sistemas Tecnológicos</p>
+      <ul>
+        <li>Desarrollo de aplicaciones híbridas con Ionic.</li>
+        <li>Servicios web, control de versiones, usabilidad y despliegue básico.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Formación</h2>
+    <div class="cosa">
+      <div class="cabecera"><h3>Curso de especialización en Ciberseguridad</h3><span class="cuando">2026 a 2027, en curso</span></div>
+      <p class="donde">CIFP Nº1, Cuenca</p>
+      <p>Hacking ético, análisis forense, bastionado de redes y sistemas, incidentes, puesta en producción segura y normativa.</p>
+    </div>
+    <div class="cosa">
+      <div class="cabecera"><h3>Grado superior en Desarrollo de Aplicaciones Web</h3><span class="cuando">2026</span></div>
+      <p class="donde">IES La Hontanilla, Tarancón (Cuenca)</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Proyectos</h2>
+    <div class="cosa">
+      <div class="cabecera"><h3>Cuaderno</h3><span class="cuando">Funcionando</span></div>
+      <p>Mi propio Notion: notas, apuntes, calendario y tareas en el ordenador y el móvil, con segundo factor obligatorio.</p>
+      <p class="tec">React, TypeScript, Supabase, PWA</p>
+    </div>
+    <div class="cosa">
+      <div class="cabecera"><h3>Portal de clientes de Ofiseg</h3><span class="cuando">Académico, en construcción</span></div>
+      <p>Zona privada para informes e incidencias con doble factor, inventario de componentes (SBOM) y configuración para Wazuh.</p>
+      <p class="tec">PHP, Nginx, MariaDB, Docker</p>
+    </div>
+    <div class="cosa">
+      <div class="cabecera"><h3>Atlas, noticias por país</h3><span class="cuando">Sin publicar</span></div>
+      <p>Agrupa las noticias que cuentan lo mismo para comparar las distintas versiones.</p>
+      <p class="tec">Python, JavaScript, GitHub Actions, PWA</p>
+    </div>
+    <div class="cosa">
+      <div class="cabecera"><h3>Laboratorio de ciberseguridad</h3></div>
+      <p>Máquinas virtuales y contenedores para practicar: monitorización con Wazuh, análisis de memoria con Volatility, red con DMZ en pfSense y retos de TryHackMe explicados hasta la corrección.</p>
+      <p class="tec">QEMU/KVM, Docker, Podman</p>
+    </div>
+  </section>
+</main>
+
+<aside>
+  <section>
+    <h2>Competencias</h2>
+    <h3>Desarrollo web</h3>
+    <p>TypeScript, JavaScript, Angular, Ionic, Node.js, PHP, HTML, CSS</p>
+    <h3>Datos y herramientas</h3>
+    <p>MySQL, PostgreSQL, Git, Docker</p>
+    <h3>Ciberseguridad</h3>
+    <p>Nmap, Wazuh, Volatility 2 y 3, pfSense</p>
+    <h3>Sistemas y redes</h3>
+    <p>Arch Linux, Debian, Windows, QEMU/KVM, VirtualBox, Podman</p>
+    <h3>Aprendiendo</h3>
+    <p>Rust, agentes de IA, modelos locales</p>
+  </section>
+  <section>
+    <h2>Idiomas</h2>
+    <p>Español, nativo</p>
+    <p>Inglés, B2</p>
+  </section>
+</aside>
+</div>
+
+</body>
+</html>

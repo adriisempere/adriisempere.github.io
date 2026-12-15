@@ -23,7 +23,7 @@ repositorio volviera a ser privado, el flujo solo comprobaría que la web se con
 - `contenido/proyectos/`: un archivo por proyecto. Parte de `_plantilla.md`; `orden` decide su posición y su letra
   en el plano.
 - `estatico/capturas/`: capturas de los proyectos (las de Cuaderno usan datos de ejemplo).
-- `estatico/cv.pdf`: si existe, aparece el botón para descargarlo.
+- `estatico/cv.pdf`: si existe, aparece el botón para descargarlo. Se genera desde `cv/cv.html` con `cv/generar.sh`.
 
 ## Seguridad
 
