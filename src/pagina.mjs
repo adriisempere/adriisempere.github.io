@@ -60,7 +60,7 @@ ${s.condicion && html`<p class="condicion">${s.condicion}</p>`}
 <a class="consultar" data-motivo="${s.motivo}" href="mailto:${email}?subject=${encodeURIComponent(`Consulta: ${s.nombre}`)}">Consultar sobre ${s.nombre.toLowerCase()}</a>
 </article>`;
 
-function contacto(sitio) {
+function contacto(sitio, hayCv) {
   const { email, enlaces } = sitio;
   return html`<section class="ancho contacto" id="contacto" aria-labelledby="t-contacto">
 <div>
@@ -70,6 +70,7 @@ function contacto(sitio) {
 <dt>Correo</dt>
 <dd><a class="correo" href="mailto:${email}">${email}</a><button class="boton menor" type="button" data-copiar="correo" hidden>Copiar dirección</button></dd>
 ${Object.entries(enlaces).map(([nombre, url]) => html`<dt>${nombre}</dt><dd><a href="${url}" rel="me">${url.replace(/^https:\/\/(www\.)?/, '')}</a></dd>`)}
+${hayCv && html`<dt>Currículum</dt><dd><a href="cv.pdf" download="CV ${sitio.nombre}.pdf">Descargar en PDF</a></dd>`}
 </dl>
 </div>
 <div class="redactor" id="redactor" data-correo="${email}" hidden>
@@ -98,7 +99,7 @@ export function pagina(sitio, proyectos, { hayCv }) {
 <h1>${sitio.nombre.split(' ').map((parte) => html`<span>${parte}</span> `)}</h1>
 <p class="titular">${sitio.titular}</p>
 <p>${sitio.entradilla}</p>
-<p class="acciones"><a class="boton lleno" href="#contacto">Escríbeme</a>${hayCv && html`<a class="boton" href="cv.pdf" download>Descargar CV</a>`}<a class="boton" href="#proyectos">Ver proyectos</a>${Object.entries(sitio.enlaces).map(([nombre, url]) => html`<a class="suelto" href="${url}" rel="me">${nombre}</a>`)}</p>
+<p class="acciones"><a class="boton lleno" href="#contacto">Escríbeme</a>${hayCv && html`<a class="boton" href="cv.pdf" download="CV ${sitio.nombre}.pdf">Descargar CV</a>`}<a class="boton" href="#proyectos">Ver proyectos</a>${Object.entries(sitio.enlaces).map(([nombre, url]) => html`<a class="suelto" href="${url}" rel="me">${nombre}</a>`)}</p>
 </div>
 <figure class="mapa">
 ${crudo(dibujarPlano(proyectos, sitio.servicios))}
@@ -136,7 +137,7 @@ ${proyectos.map(ficha)}
 <div class="cuartelado">${POR_FILAS.map((i) => servicio(sitio.servicios[i], i, sitio.email))}</div>
 </section>
 
-${contacto(sitio)}
+${contacto(sitio, hayCv)}
 </main>
 <footer>
 <p><strong>${sitio.nombre}</strong><br>Desarrollo web y ciberseguridad</p>
