@@ -10,11 +10,12 @@ export const ESTADOS = {
 const CLAVES = ['titulo', 'resumen', 'estado', 'fecha', 'tecnologias', 'enlace', 'codigo', 'orden', 'imagen', 'pie', 'borrador'];
 const OBLIGATORIAS = ['titulo', 'resumen', 'estado', 'fecha'];
 
-const esSi = (v = '') => /^(si|sí|true)$/i.test(v);
+export const esSi = (v = '') => /^(si|sí|true)$/i.test(v);
 
-export function leerFicha(texto, archivo) {
+// Separa la cabecera «clave: valor» entre --- del resto del archivo.
+export function partir(texto, ruta, claves) {
   const fallo = (motivo) => {
-    throw new Error(`contenido/proyectos/${archivo}: ${motivo}`);
+    throw new Error(`${ruta}: ${motivo}`);
   };
 
   const lineas = texto.replace(/^﻿/, '').split(/\r?\n/);
@@ -29,17 +30,24 @@ export function leerFicha(texto, archivo) {
     const dos = linea.indexOf(':');
     if (dos < 0) fallo(`línea ${i + 1}: falta ":" en "${linea}"`);
     const clave = linea.slice(0, dos).trim();
-    if (!CLAVES.includes(clave)) fallo(`línea ${i + 1}: "${clave}" no existe. Valen: ${CLAVES.join(', ')}`);
+    if (!claves.includes(clave)) fallo(`línea ${i + 1}: "${clave}" no existe. Valen: ${claves.join(', ')}`);
     datos[clave] = linea.slice(dos + 1).trim().replace(/^(["'])(.*)\1$/, '$2');
   }
+  return { datos, cuerpo: lineas.slice(fin + 1), fallo };
+}
+
+export const esFecha = (texto) => {
+  const fecha = new Date(`${texto}T12:00:00Z`);
+  return /^\d{4}-\d{2}-\d{2}$/.test(texto) && !Number.isNaN(fecha.valueOf()) && fecha.toISOString().startsWith(texto);
+};
+
+export function leerFicha(texto, archivo) {
+  const { datos, cuerpo, fallo } = partir(texto, `contenido/proyectos/${archivo}`, CLAVES);
 
   for (const clave of OBLIGATORIAS) if (!datos[clave]) fallo(`falta "${clave}"`);
   if (!Object.hasOwn(ESTADOS, datos.estado)) fallo(`estado "${datos.estado}" no vale. Usa: funciona, obras o plano`);
 
-  const fecha = new Date(`${datos.fecha}T12:00:00Z`);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(datos.fecha) || Number.isNaN(fecha.valueOf()) || !fecha.toISOString().startsWith(datos.fecha)) {
-    fallo(`fecha "${datos.fecha}" no vale. Escríbela como AAAA-MM-DD`);
-  }
+  if (!esFecha(datos.fecha)) fallo(`fecha "${datos.fecha}" no vale. Escríbela como AAAA-MM-DD`);
 
   // Nada de http: ni javascript:
   for (const clave of ['enlace', 'codigo']) {
@@ -54,7 +62,7 @@ export function leerFicha(texto, archivo) {
     ...datos,
     orden: Number(datos.orden ?? Infinity),
     tecnologias: (datos.tecnologias ?? '').split(',').map((t) => t.trim()).filter(Boolean),
-    detalle: lineas.slice(fin + 1).map((l) => l.trim()).filter(Boolean),
+    detalle: cuerpo.map((l) => l.trim()).filter(Boolean),
     borrador: esSi(datos.borrador),
   };
 }

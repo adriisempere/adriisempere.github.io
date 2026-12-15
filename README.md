@@ -1,6 +1,6 @@
 # adriisempere.github.io
 
-Mi web: proyectos, trayectoria y prácticas de seguridad. La portada es el plano de una fortaleza
+Mi web: proyectos, trayectoria y laboratorio de seguridad. La portada es el plano de una fortaleza
 abaluartada en el que cada proyecto es un edificio de la plaza.
 
 Sin frameworks ni dependencias. Un programa de Node genera HTML estático y SVG, y GitHub Actions
@@ -19,11 +19,20 @@ repositorio volviera a ser privado, el flujo solo comprobaría que la web se con
 
 ## Contenido
 
-- `contenido/sitio.mjs`: presentación, trayectoria, prácticas y servicios.
+- `contenido/sitio.mjs`: presentación, trayectoria y servicios.
+- `contenido/laboratorio/`: un archivo por máquina resuelta (TryHackMe, Hack The Box, clase). Parte de `_plantilla.md`:
+  cada una genera su página en `laboratorio/<nombre>/`. Con `publicar: no` se escribe sin publicarla. Sin banderas ni
+  contraseñas, y las de clase solo con permiso del profesor.
 - `contenido/proyectos/`: un archivo por proyecto. Parte de `_plantilla.md`; `orden` decide su posición y su letra
   en el plano.
 - `estatico/capturas/`: capturas de los proyectos (las de Cuaderno usan datos de ejemplo).
 - `estatico/cv.pdf`: si existe, aparece el botón para descargarlo. Se genera desde `cv/cv.html` con `cv/generar.sh`.
+
+## Colores
+
+La paleta («Acero») son las variables del principio de `src/estilos.css`. El relieve del fondo (`src/terreno.mjs`)
+acepta sus propios colores y los demás tonos salen de esas variables, así que cambiar la paleta es tocar solo esos
+valores, el `theme-color` y el favicon en `construir.mjs`, y regenerar `estatico/og.png`.
 
 ## Seguridad
 
@@ -33,5 +42,6 @@ repositorio volviera a ser privado, el flujo solo comprobaría que la web se con
 
 ## Fuentes tipográficas
 
-[Grenze](estatico/fuentes/LICENCIA-Grenze.txt) y
-[Alegreya Sans](estatico/fuentes/LICENCIA-AlegreyaSans.txt), con licencia SIL Open Font License.
+[Grenze](estatico/fuentes/LICENCIA-Grenze.txt),
+[Alegreya Sans](estatico/fuentes/LICENCIA-AlegreyaSans.txt) e
+[IBM Plex Mono](estatico/fuentes/LICENCIA-IBMPlexMono.txt), con licencia SIL Open Font License.

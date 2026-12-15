@@ -1,16 +1,11 @@
+import { cabecera, etiquetas, marca, mes, pie } from './comun.mjs';
 import { ESTADOS } from './contenido.mjs';
 import { crudo, html } from './html.mjs';
-import { clave, dibujarPlano, iconoBaluarte, MARCA } from './plano.mjs';
+import { indice } from './laboratorio.mjs';
+import { clave, dibujarPlano, iconoBaluarte } from './plano.mjs';
 
-const mes = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 // La rejilla se lee por filas y los baluartes van en el sentido del reloj.
 const POR_FILAS = [0, 1, 3, 2];
-const SECCIONES = [['proyectos', 'Proyectos'], ['trayectoria', 'Trayectoria'], ['laboratorio', 'Laboratorio'], ['servicios', 'Servicios'], ['contacto', 'Contacto']];
-
-export const marca = crudo(`<svg class="marca" viewBox="140 140 720 720" aria-hidden="true"><path d="${MARCA}"/></svg>`);
-
-const etiquetas = (lista) => html`<ul class="etiquetas">${lista.map((e) => html`<li>${e}</li>`)}</ul>`;
-
 function detalle(lineas) {
   const puntos = lineas.filter((l) => l.startsWith('- '));
   return html`<details><summary>Cómo está hecho</summary>
@@ -41,16 +36,6 @@ const hito = (h) => html`
 ${h.detalle && html`<p>${h.detalle}</p>`}
 </li>`;
 
-const practica = (p) => html`
-<article class="practica">
-<h3>${p.titulo}</h3>
-<p class="origen">${p.origen}</p>
-<p>${p.resumen}</p>
-${etiquetas(p.etiquetas)}
-${p.pasos &&
-  html`<details><summary>Ver los pasos</summary><dl>${Object.entries(p.pasos).map(([paso, texto]) => html`<dt>${paso}</dt><dd>${texto}</dd>`)}</dl></details>`}
-</article>`;
-
 const servicio = (s, i, email) => html`
 <article class="servicio" id="servicio-${s.id}">
 <h3>${crudo(iconoBaluarte(i))}${s.nombre}</h3>
@@ -59,6 +44,59 @@ const servicio = (s, i, email) => html`
 ${s.condicion && html`<p class="condicion">${s.condicion}</p>`}
 <a class="consultar" data-motivo="${s.motivo}" href="mailto:${email}?subject=${encodeURIComponent(`Consulta: ${s.nombre}`)}">Consultar sobre ${s.nombre.toLowerCase()}</a>
 </article>`;
+
+// La terminal copia sus respuestas de esta plantilla: el texto sale del mismo contenido que el resto de la web.
+const ORDENES = ['whoami', 'ls proyectos/', 'cat servicios.txt', 'cat contacto.txt'];
+
+function consola(sitio, proyectos, maquinas, hayCv) {
+  const { email, enlaces, servicios } = sitio;
+  const actual = sitio.trayectoria.find((h) => h.enCurso);
+  return html`<div class="consola-caja">
+<section class="consola" id="consola" aria-label="Terminal interactiva" hidden>
+<div class="consola-barra">${marca}<span>adrian@omarchy: ~/fortaleza</span></div>
+<div class="consola-salida" id="salida" role="log" tabindex="0" aria-label="Salida de la terminal"></div>
+<form class="consola-linea" id="orden-form" autocomplete="off">
+<label class="sr" for="orden">Orden</label>
+<span class="aviso" aria-hidden="true"><b>adrián@omarchy:</b>~$&nbsp;</span>
+<input id="orden" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="escribe help">
+</form>
+</section>
+<p class="ordenes" id="ordenes" role="group" aria-label="Órdenes de ejemplo" hidden>${ORDENES.map((o) => html`<button type="button" data-orden="${o}">$ ${o}</button>`)}</p>
+<template id="salidas">
+<div data-salida="whoami">
+<p>${sitio.nombre}</p>
+<p class="t-cian">${sitio.titular}</p>
+${actual && html`<p class="t-gris">Ahora: ${actual.que}, ${actual.donde}.</p>`}
+</div>
+<div data-salida="proyectos">
+${proyectos.map((p) => html`<button class="t-fila" type="button" data-ir="#p-${p.slug}" data-p="${p.slug}"><span class="t-letra">${p.letra}</span><span>${p.slug}/</span><span class="estado ${p.estado}">${ESTADOS[p.estado].toLowerCase()}</span></button>`)}
+<p class="t-gris">Pulsa uno para ir a su ficha, o escribe open y su nombre.</p>
+</div>
+<div data-salida="laboratorio">
+${maquinas.map((m) => html`<a class="t-fila" href="laboratorio/${m.slug}/"><span class="t-malva">${m.slug}/</span><span class="t-gris">${m.plataforma.toLowerCase()}</span></a>`)}
+<p class="t-gris">Cada una tiene su página con el método y la corrección.</p>
+</div>
+<div data-salida="servicios">
+${servicios.map((s) => html`<button class="t-fila" type="button" data-ir="#servicio-${s.id}"><span class="t-malva">${s.nombre}</span></button>`)}
+<p class="t-gris">Proyectos como freelance, con el alcance acordado.</p>
+</div>
+<div data-salida="contacto">
+<p><a href="mailto:${email}">${email}</a></p>
+${Object.entries(enlaces).map(([nombre, url]) => html`<p><a href="${url}" rel="me">${url.replace(/^https:\/\/(www\.)?/, '')}</a></p>`)}
+${hayCv && html`<p><a href="cv.pdf" download="CV ${sitio.nombre}.pdf">cv.pdf</a></p>`}
+</div>
+<div data-salida="help">
+<p><span class="t-cian">whoami</span>             quién soy</p>
+<p><span class="t-cian">ls proyectos/</span>      lista de proyectos</p>
+<p><span class="t-cian">ls laboratorio/</span>   máquinas resueltas</p>
+<p><span class="t-cian">cat servicios.txt</span>  servicios</p>
+<p><span class="t-cian">cat contacto.txt</span>   cómo escribirme</p>
+<p><span class="t-cian">open</span> nombre         ir a un proyecto o máquina</p>
+<p><span class="t-cian">clear</span>              limpiar</p>
+</div>
+</template>
+</div>`;
+}
 
 function contacto(sitio, hayCv) {
   const { email, enlaces } = sitio;
@@ -86,13 +124,8 @@ ${sitio.contacto.motivos.map((m, i) => html`<label><input type="radio" name="mot
 </section>`;
 }
 
-export function pagina(sitio, proyectos, { hayCv }) {
-  const legal = sitio.avisoLegal;
-
-  return html`<header class="cabecera">
-<a class="firma" href="#inicio">${marca}<span>${sitio.nombre}</span></a>
-<nav aria-label="Secciones">${SECCIONES.map(([id, nombre]) => html`<a href="#${id}">${nombre}</a>`)}</nav>
-</header>
+export function pagina(sitio, proyectos, maquinas, { hayCv }) {
+  return html`${cabecera(sitio)}
 <main>
 <div class="territorio" id="inicio">
 <div class="presentacion">
@@ -108,6 +141,7 @@ ${crudo(dibujarPlano(proyectos, sitio.servicios))}
 <ul class="leyenda">${Object.entries(ESTADOS).map(([estado, nombre]) => html`<li class="${estado}">${nombre}</li>`)}</ul>
 </figcaption>
 </figure>
+${consola(sitio, proyectos, maquinas, hayCv)}
 <section class="proyectos" id="proyectos" aria-labelledby="t-proyectos">
 <h2 id="t-proyectos">Proyectos</h2>
 ${proyectos.map(ficha)}
@@ -125,11 +159,7 @@ ${proyectos.map(ficha)}
 </div>
 </section>
 
-<section class="ancho" id="laboratorio" aria-labelledby="t-laboratorio">
-<h2 id="t-laboratorio">Laboratorio</h2>
-<p class="intro">Retos de intrusión resueltos, con el fallo y cómo corregirlo, y prácticas de redes.</p>
-<div class="practicas">${sitio.practicas.map(practica)}</div>
-</section>
+${indice(maquinas)}
 
 <section class="ancho" id="servicios" aria-labelledby="t-servicios">
 <h2 id="t-servicios">Servicios</h2>
@@ -139,11 +169,5 @@ ${proyectos.map(ficha)}
 
 ${contacto(sitio, hayCv)}
 </main>
-<footer>
-<p><strong>${sitio.nombre}</strong><br>Desarrollo web y ciberseguridad</p>
-<p>${Object.entries(sitio.enlaces).map(([nombre, url]) => html`<a href="${url}" rel="me">${nombre}</a>`)}<a href="mailto:${sitio.email}">Correo</a><a href="${sitio.repositorio}">Código de esta web</a></p>
-<p>Sin cookies ni rastreadores.</p>
-${legal.titular && legal.nif && legal.direccion &&
-  html`<details><summary>Aviso legal</summary><p>Titular: ${legal.titular}. NIF: ${legal.nif}. Dirección: ${legal.direccion}. Correo: ${sitio.email}.</p></details>`}
-</footer>`.toString();
+${pie(sitio)}`.toString();
 }

@@ -30,51 +30,6 @@ export default {
     'Idiomas': ['Español nativo', 'Inglés B2'],
   },
 
-  practicas: [
-    {
-      titulo: 'Simple CTF',
-      etiquetas: ['Inyección SQL', 'Hydra', 'sudo'],
-      origen: 'TryHackMe, nivel inicial',
-      resumen: 'De una inyección SQL en un gestor de contenidos hasta root.',
-      pasos: {
-        Reconocimiento: 'Nmap muestra FTP, SSH en el puerto 2222 y una web con CMS Made Simple 2.2.8.',
-        Acceso: 'Una inyección SQL conocida (CVE-2019-9053) da el usuario y el hash. El hash no cae, así que la contraseña sale por fuerza bruta contra SSH con Hydra.',
-        Escalada: 'El usuario puede ejecutar vim con sudo, y desde vim se abre una consola de root.',
-        Corrección: 'Actualizar el CMS, exigir contraseñas fuertes, limitar intentos con fail2ban y revisar los permisos de sudo.',
-      },
-    },
-    {
-      titulo: 'Ignite',
-      etiquetas: ['Ejecución remota', 'Contraseñas reutilizadas'],
-      origen: 'TryHackMe, nivel inicial',
-      resumen: 'Ejecución remota sin iniciar sesión y una contraseña reutilizada.',
-      pasos: {
-        Reconocimiento: 'En el puerto 80 responde Fuel CMS 1.4.1.',
-        Acceso: 'Esa versión permite ejecutar código sin autenticarse (CVE-2018-16763) con el usuario del servidor web.',
-        Escalada: 'La contraseña de la base de datos está en claro en la configuración y es la misma que la de root.',
-        Corrección: 'Actualizar el CMS, no reutilizar contraseñas, proteger la configuración y no anunciar versiones.',
-      },
-    },
-    {
-      titulo: 'RootMe',
-      etiquetas: ['Subida de ficheros', 'SUID'],
-      origen: 'TryHackMe, nivel inicial',
-      resumen: 'Subida de ficheros sin control y un intérprete con SUID.',
-      pasos: {
-        Reconocimiento: 'Nmap muestra SSH y HTTP. Aparecen dos rutas sin enlazar: un formulario de subida y la carpeta donde se guarda lo subido.',
-        Acceso: 'El servidor ejecuta lo que se sube, lo que da una consola con el usuario web.',
-        Escalada: 'El intérprete de Python pertenece a root y tiene el bit SUID.',
-        Corrección: 'Quitar SUID a los intérpretes, restringir las subidas y aplicar mínimo privilegio.',
-      },
-    },
-    {
-      titulo: 'Red segmentada con pfSense',
-      etiquetas: ['Cortafuegos', 'DMZ', 'VirtualBox'],
-      origen: 'Práctica de clase',
-      resumen: 'LAN y DMZ separadas por un cortafuegos, con dos máquinas Debian en VirtualBox.',
-    },
-  ],
-
   // Cuatro, en este orden: arriba izquierda, arriba derecha, abajo derecha, abajo izquierda.
   servicios: [
     {
